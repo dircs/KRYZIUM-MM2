@@ -227,7 +227,7 @@ function Travel(Target,arg2)
 		local Distance=(Start.p-Finish.p).magnitude;
 		local rt=CFrame.lookAt(Vector3.zero,Finish.p-HumanoidRootPart.Position).Rotation
 		local sysinternalstop=false
-		local intercept=sysf[2]('Sound',{SoundId='rbxassetid://124993589864467',Volume=1,PlayOnRemove=true});
+		local intercept=sysf[2]('Sound',{Parent=HumanoidRootPart,SoundId='rbxassetid://124993589864467',Volume=1,PlayOnRemove=true});
 		local Begin=tick();
 		intercept:Destroy();
 		Hide.Priority=Enum.AnimationPriority.Action;
