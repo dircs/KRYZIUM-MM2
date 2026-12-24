@@ -207,7 +207,7 @@ function Travel(Target,arg2)
 		local rbxlLoad=anim2track('rbxassetid://110348711077449');
 		local Humanoid
 		if not Character then
-			return false; 
+			return false;
 		else
 			Humanoid=Character:FindFirstChild'Humanoid';
 		end
@@ -280,6 +280,11 @@ function Travel(Target,arg2)
 			-- end
 			task.wait();
 		until Al>=1
+		local num=0
+		if Speed>23 then
+			num=Speed/Speed+Speed*1/60
+		end
+		task.wait(num)
 		isrunning.Value=false;
 		Workspace.Gravity=gravity
 		for i,v in pairs(sysf[5])do
