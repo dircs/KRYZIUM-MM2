@@ -168,6 +168,7 @@ local isrunning=sysf[2]('BoolValue',{Parent=objs});
 local died=sysf[2]('BoolValue',{Parent=objs})
 local playback=sysf[2]('BoolValue',{Parent=objs});
 local travelenv=sysf[2]('BindableEvent',{Parent=objs});
+local Near=sysf[2]('BindableEvent',{Parent=objs});
 local envchild=sysf[2]('Folder',{Parent=travelenv})
 playback.Value=true
 -- local function part(cha)
@@ -186,6 +187,14 @@ playback.Value=true
 -- 	return newpart;
 -- end
 --game:GetService("Players").LocalPlayer.PlayerGui.MainGUI.Game.CoinBags;
+local isnear=function (target,object)
+	return (target.Positon-object.Positon).magnitude>=15
+end
+Near.Event:Connect(function (HumanoidRootPart)
+	pcall(function (...)
+		
+	end)
+end)
 local going=false;
 function Travel(Target,arg2)
 	local ok,e =pcall(function()
@@ -221,6 +230,7 @@ function Travel(Target,arg2)
 		end
 		isrunning.Value=true;
 		local HumanoidRootPart=Character:WaitForChild'HumanoidRootPart';
+
 		local Start=HumanoidRootPart.CFrame;
 		local Finish=Target.CFrame;
 		local Direction=(Start.p-Finish.p).unit;
@@ -253,6 +263,7 @@ function Travel(Target,arg2)
 			end
 		end)
 		repeat
+			--holy checks
 			if sysinternalstop then break end
 			if not autofarm then break end
 			if not Character then
@@ -267,6 +278,9 @@ function Travel(Target,arg2)
 					break
 				end
 			end
+			--holy checks end
+			repeat task.wait() until playback.Value==true
+			if isnear(Target,HumanoidRootPart) then playback.Value=false end
 			if Character and Character:WaitForChild'HumanoidRootPart' then
 				Character:WaitForChild'HumanoidRootPart'.Anchored=false;
 			end
@@ -281,12 +295,11 @@ function Travel(Target,arg2)
 			task.wait();
 		until Al>=1
 		local num=0
-		if Speed>23 then
-			num=Speed/Speed+Speed*1/60
+		if Speed>22 then
+			num=Speed*1/60+0.1
 		end
 		task.wait(num)
 		isrunning.Value=false;
-		Workspace.Gravity=gravity
 		for i,v in pairs(sysf[5])do
 			if typeof(v)=='RBXScriptConnection' then
 				v:Disconnect();
@@ -338,6 +351,7 @@ local function waa4(token)
 			local ok,result=pcall(function()
 				return Travel(gmain(v),sys2:GetMurderer())
 			end)
+			
 			if curr2==token and not(ok and result==false)then
 				warn("(kryzium) engine failure:",v:GetFullName(),result)
 				table.insert(add,v)
@@ -404,6 +418,7 @@ end
 
 LocalPlayer.CharacterAdded:Connect(function(Char)
 	Character=Char;
+	Workspace.Gravity=gravity
 	-- motor2(Char)
 	if Char and Char:WaitForChild'HumanoidRootPart' then
 		if autofarm then
