@@ -296,11 +296,6 @@ function Travel(Target,arg2)
 			-- end
 			task.wait();
 		until Al>=1
-		local num=0
-		if Speed>23 then
-			num=Speed*1/60+0.1
-		end
-		task.wait(num)
 		isrunning.Value=false;
 		for i,v in pairs(sysf[5])do
 			if typeof(v)=='RBXScriptConnection' then
