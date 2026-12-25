@@ -297,7 +297,7 @@ function Travel(Target,arg2)
 			task.wait();
 		until Al>=1
 		local num=0
-		if Speed>22 then
+		if Speed>23 then
 			num=Speed*1/60+0.1
 		end
 		task.wait(num)
