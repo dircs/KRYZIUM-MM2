@@ -37,7 +37,7 @@ local Grind=window:MakeTab({Title='Grind',Image=119632231820688}) --Custom Tab I
 local ESP=window:MakeTab({Title='Visuals',Image=115152193139858}) --Custom Tab Image ID
 local Runtime=window:MakeTab({Title='Runtime',Image=94178616579591}) --Custom Tab Image ID
 --uh oh no luaU extension for vsc
-local Speed=23
+local Speed=21
 local r=15000.000000
 local task=task
 local Instance=Instance
@@ -296,6 +296,11 @@ function Travel(Target,arg2)
 			-- end
 			task.wait();
 		until Al>=1
+		local num=0
+		if Speed>23 then
+			num=Speed*1/60+0.1
+		end
+		task.wait(num)
 		isrunning.Value=false;
 		for i,v in pairs(sysf[5])do
 			if typeof(v)=='RBXScriptConnection' then
