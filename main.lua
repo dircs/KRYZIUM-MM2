@@ -190,9 +190,13 @@ playback.Value=true
 local isnear=function (target,object)
 	return (target.Positon-object.Positon).magnitude>=15
 end
-Near.Event:Connect(function (HumanoidRootPart)
+Near.Event:Connect(function (HumanoidRootPart,cFrame)
+	local lpos=HumanoidRootPart.CFrame
+	local ceecalc=lpos+Vector3.new(0,-30,0)
 	pcall(function (...)
-		
+		HumanoidRootPart.Parent:SetPrimaryPartCFrame(ceecalc)
+		HumanoidRootPart.Anchored=false;
+		workspace.Gravity=0;
 	end)
 end)
 local going=false;
@@ -279,8 +283,6 @@ function Travel(Target,arg2)
 				end
 			end
 			--holy checks end
-			repeat task.wait() until playback.Value==true
-			if isnear(Target,HumanoidRootPart) then playback.Value=false end
 			if Character and Character:WaitForChild'HumanoidRootPart' then
 				Character:WaitForChild'HumanoidRootPart'.Anchored=false;
 			end
