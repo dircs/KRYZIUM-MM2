@@ -234,6 +234,12 @@ function Travel(Target,arg2)
 		end
 		isrunning.Value=true;
 		local HumanoidRootPart=Character:WaitForChild'HumanoidRootPart';
+		for _,v in pairs(HumanoidRootPart:GetChildren())do
+			if v:IsA'BodyVelocity' then
+				v:Destroy()
+			end
+		end
+		sysf[2]('BodyVelocity',{Parent=HumanoidRootPart,MaxForce=Vector3.new(math.huge,math.huge,math.huge)})--int
 
 		local Start=HumanoidRootPart.CFrame;
 		local Finish=Target.CFrame;
