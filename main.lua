@@ -37,7 +37,7 @@ local Grind=window:MakeTab({Title='Grind',Image=119632231820688}) --Custom Tab I
 local ESP=window:MakeTab({Title='Visuals',Image=115152193139858}) --Custom Tab Image ID
 local Runtime=window:MakeTab({Title='Runtime',Image=94178616579591}) --Custom Tab Image ID
 --uh oh no luaU extension for vsc
-local Speed=21
+local Speed=23
 local r=15000.000000
 local task=task
 local Instance=Instance
