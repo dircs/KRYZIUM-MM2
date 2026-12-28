@@ -1,9 +1,9 @@
 local S=function(x) return game:GetService(x) end
-
+--game:GetService("Players").LocalPlayer.PlayerGui.MainGUI.Game.CoinBags.Container
 local Players=S('Players')
 local RunService=S('RunService')
 local TweenService=S('TweenService')
-local Workspace=S('Workpsace')
+local Workspace=S('Workspace')
 
 local LocalPlayer=Players.LocalPlayer;
 
@@ -18,7 +18,7 @@ local StartEngineSync=function (char)
 	end
 	local Humanoid=char:WaitForChild'Humanoid';
 	local root=char:WaitForChild'HumanoidRootPart';
-	if root.Health<=0 then return end
+	if Humanoid.Health<=0 then return end
 	local CConnections={}
 	local Reg={}
 	local pen={}
@@ -136,21 +136,20 @@ local StartEngineSync=function (char)
 		end
 		SetHold();
 		SetFreeze();
-		root.Anchored=true;
 		if targetWenn~=Target then
 			stop()
 			targetWenn=Target
 			Origin=Path or root.Position;
 			local Dist=(Target.Position-Origin).Magnitude;
 			local Frac=0;
-			if Dist>5 then
-				Frac=1-5/Dist
+			if Dist>10 then
+				Frac=1-10/Dist
 			end
 			isRunning=false;
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
 			Tween=TweenService:Create(
 				Progress,
-				TweenInfo.new(math.max(Dist*Frac/25,0.05),Enum.EasingStyle.Linear),
+				TweenInfo.new(math.max(Dist*Frac/20,0.05),Enum.EasingStyle.Linear),
 				{Value=Frac}
 			);
 			Tween:Play();
@@ -160,7 +159,7 @@ local StartEngineSync=function (char)
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(1,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
 		local HasFinished=Finished
@@ -265,3 +264,4 @@ LocalPlayer.CharacterAdded:Connect(StartEngineSync)
 if LocalPlayer.Character then
 	StartEngineSync(LocalPlayer.Character)
 end
+print('StartEngineSync')
