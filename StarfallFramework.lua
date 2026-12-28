@@ -10,6 +10,9 @@ local LocalPlayer=Players.LocalPlayer;
 if _G.System==nil then
 	_G.System=true;
 end
+if not _G.AutoSpeed then
+	_G.AutoSpeed=20
+end
 local shutdown
 
 local StartEngineSync=function (char)
@@ -149,7 +152,7 @@ local StartEngineSync=function (char)
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
 			Tween=TweenService:Create(
 				Progress,
-				TweenInfo.new(math.max(Dist*Frac/20,0.05),Enum.EasingStyle.Linear),
+				TweenInfo.new(math.max(Dist*Frac/_G.AutoSpeed,0.05),Enum.EasingStyle.Linear),
 				{Value=Frac}
 			);
 			Tween:Play();
