@@ -216,13 +216,10 @@ local StartEngineSync=function (char)
 			return
 		end
 		Wait=0;
-		if not(Target and IsCoinValid(Target))then
-			Target=nil;
-			if not _G.System then
-				SetFree()
-				return
-			end
-			Target=GetNearest();
+		if _G.System then
+			Target = GetNearest()
+		elseif Target and not IsCoinValid(Target) then
+			Target = nil
 		end
 		if not Target then
 			SetFree()return;
