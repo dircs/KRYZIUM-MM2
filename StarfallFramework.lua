@@ -1,5 +1,5 @@
 local S=function(x) return game:GetService(x) end
---udate
+
 local Players=S('Players')
 local RunService=S('RunService')
 local TweenService=S('TweenService')
@@ -298,11 +298,11 @@ local StartEngineSync=function (char)
 			root.CFrame=CFrame.new(Pos)*rt
 		-- end
 		root.Anchored=false;
-		local c=findMurderer()~=LocalPlayer and findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
-		if c then
-			local powpwpw=root.Position+Vector3.new(0,-20,0)
-			char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
-		end
+		-- local c=findMurderer()~=LocalPlayer and findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
+		-- if c then
+		-- 	local powpwpw=root.Position+Vector3.new(0,-20,0)
+		-- 	char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
+		-- end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
