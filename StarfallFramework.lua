@@ -1,5 +1,5 @@
 local S=function(x) return game:GetService(x) end
---game:GetService("Players").LocalPlayer.PlayerGui.MainGUI.Game.CoinBags.Container
+
 local Players=S('Players')
 local RunService=S('RunService')
 local TweenService=S('TweenService')
@@ -14,7 +14,16 @@ if not _G.AutoSpeed then
 	_G.AutoSpeed=20
 end
 local shutdown
+--(credits)Infinite Yield (opensource OP commands panel)
+function missing(t, f, fallback)
+	if type(f) == t then return f end
+	return fallback
+end
+firetouchinterest = missing("function", firetouchinterest)
 
+if not firetouchinterest then
+	warn('Some functions are disabled, but the script may run normally.')
+end
 local StartEngineSync=function (char)
 	if shutdown then
 		shutdown()
@@ -163,6 +172,11 @@ local StartEngineSync=function (char)
 			isRunning=true;
 			Finished=false;
 			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween.Completed:Connect(function ()
+				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' then
+					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
+				end
+			end)
 			Tween:Play();
 		end
 		local HasFinished=Finished
@@ -170,7 +184,13 @@ local StartEngineSync=function (char)
 		if not HasFinished then
 			Pos=Origin:Lerp(OPathFinish,Progress.Value);
 		end
-		root.CFrame=CFrame.new(Pos)
+		local rt=CFrame.Angles(math.rad(90),0,0)
+		--root.CFrame=CFrame.new(Pos+Vector3.new(0,-5,0))*rt commented if supports or not (firetouchinterest)
+		if firetouchinterest then
+			root.CFrame=CFrame.new(Pos+Vector3.new(0,-5,0))*rt
+		else
+			root.CFrame=CFrame.new(Pos)
+		end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
