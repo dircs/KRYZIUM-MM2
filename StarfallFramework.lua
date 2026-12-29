@@ -73,6 +73,9 @@ end
 if not _G.AutoSpeed then
 	_G.AutoSpeed=20
 end
+if not _G.AutoFarming then
+	_G.AutoFarming=_G.System
+end
 local shutdown
 --(credits)Infinite Yield (opensource OP commands panel)
 function missing(t, f, fallback)
@@ -176,10 +179,14 @@ local StartEngineSync=function (char)
 		table.clear(Coll);
 		Body:Destroy();
 		Body=nil;
-		root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
-		delay(0.5,function ()
-			root.Anchored=true;
-		end)
+		if _G.AutoFarming==false then
+			root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
+			delay(0.5,function ()
+				root.Anchored=true;
+			end)
+		else
+			root.Anchored=true
+		end
 	end
 	local function SetFreeze()
 		local Animator=Humanoid:FindFirstChildOfClass'Animator';
@@ -205,6 +212,9 @@ local StartEngineSync=function (char)
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
 			return
 		end
+		if _G.AutoFarming==false then
+			return
+		end
 		Wait=0;
 		if not(Target and IsCoinValid(Target))then
 			Target=nil;
@@ -221,6 +231,7 @@ local StartEngineSync=function (char)
 		SetFreeze();
 		if IsFirstTime==true then
 			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
+			IsFirstTime=false;
 		end
 		if targetWenn~=Target then
 			stop()
