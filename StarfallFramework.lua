@@ -100,7 +100,7 @@ local StartEngineSync=function (char)
 	local pen={}
 	local Coll={}
 	local visit={}
-	local failfail=0
+	local failures=0
 	local Wait=0
 	local Target
 	local Last
@@ -239,7 +239,7 @@ local StartEngineSync=function (char)
 			SetFree()return;
 		end
 		if previous and Target~=previous then
-			failfail=failfail+1
+			failures=failures+1
 		end
 		previous=Target
 		SetHold();
@@ -278,7 +278,7 @@ local StartEngineSync=function (char)
 			Tween:Play();
 		end
 		local past=_G.AutoSpeed*dt;
-		local HasFinished=failfail>=3 --or has.Magnitude<=past
+		local HasFinished=failures>=3 --or has.Magnitude<=past
 		local Pos=OPathFinish;
 		if not HasFinished then
 			HasFinished=Tween.PlaybackState==Enum.PlaybackState.Completed
@@ -315,6 +315,7 @@ local StartEngineSync=function (char)
 			pen[Target]=nil;
 			visit[Target]=true
 			Last=Target;
+			failures=0
 			stop();
 			Path=nil;
 			Target=nil;
