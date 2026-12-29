@@ -187,10 +187,7 @@ local StartEngineSync=function (char)
 			root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
 			if Finished then
 				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
-					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',0)
-					delay(0.1,function ()
-						firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
-					end)
+					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
 				end
 			end
 		else
