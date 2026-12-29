@@ -112,7 +112,7 @@ local StartEngineSync=function (char)
 	end
 	local function IsCoinValid(BasePart)
 		local CC=pen[BasePart]
-		return CC~=nil and visit[BasePart] and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
+		return CC~=nil and not visit[BasePart] and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
 	end
 	local function Modify(V,Values)
 		assert(type(Values)=='table','Values is not a table (#2 argument for Modify)')
