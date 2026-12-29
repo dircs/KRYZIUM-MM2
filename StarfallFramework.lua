@@ -277,7 +277,7 @@ local StartEngineSync=function (char)
 		local HasFinished=failfail>=3 --or has.Magnitude<=past
 		local Pos=OPathFinish;
 		if not HasFinished then
-			HasFinished=tween.PlaybackState==Enum.PlaybackState.Completed
+			HasFinished=Tween.PlaybackState==Enum.PlaybackState.Completed
 			if not HasFinished then
 				Pos=Origin:Lerp(OPathFinish,Progress.Value);
 			end
