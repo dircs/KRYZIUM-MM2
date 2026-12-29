@@ -43,7 +43,7 @@ local StartEngineSync=function (char)
 	local function Modify(V,Values)
 		assert(type(Values)=='table','Values is not a table (#2 argument for Modify)')
 		for i,v in pairs(Values)do
-			if type(i)=='Number' then
+			if type(i)=='number' then
 				V.Parent=v
 			else
 				V[i]=v
