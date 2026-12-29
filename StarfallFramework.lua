@@ -211,7 +211,10 @@ local StartEngineSync=function (char)
 		end
 	end
 	local GetMain=function (g)
-		return g:WaitForChild'CoinVisual'
+		if g and g:FindFirstChild'CoinVisual' then
+			return g:FindFirstChild'CoinVisual';
+		end
+		return nil
 	end
 	local UpdateAsync=(function ()
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
@@ -234,6 +237,7 @@ local StartEngineSync=function (char)
 		if IsFirstTime==true then
 			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
 			IsFirstTime=false;
+			return
 		end
 		if targetWenn~=Target then
 			stop()
@@ -278,7 +282,7 @@ local StartEngineSync=function (char)
 			root.CFrame=CFrame.new(Pos)*rt
 		-- end
 		root.Anchored=false;
-		local c=(findMurderer().Character and LocalPlayer:DistanceFromCharacter(findMurderer().Character.PrimaryPart.Position) and LocalPlayer:DistanceFromCharacter(findMurderer().Character.PrimaryPart.Position)<=15)
+		local c=findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
 		if c then
 			local powpwpw=root.Position+Vector3.new(0,-20,0)
 			repeat
