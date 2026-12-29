@@ -183,16 +183,16 @@ local StartEngineSync=function (char)
 			Pos=Origin:Lerp(OPathFinish,Progress.Value);
 		end
 		local rt=CFrame.Angles(math.rad(90),0,0)
-		if firetouchinterest then
-			root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
-			if Finished then
-				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
-					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
-				end
-			end
-		else
+		-- if firetouchinterest then
+		-- 	root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
+		-- 	if Finished then
+		-- 		if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
+		-- 			firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
+		-- 		end
+		-- 	end
+		-- else
 			root.CFrame=CFrame.new(Pos)*rt
-		end
+		-- end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
