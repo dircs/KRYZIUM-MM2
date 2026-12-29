@@ -205,12 +205,13 @@ local StartEngineSync=function (char)
 	end
 	local function Wipe(BasePart)
 		pen[BasePart]=nil;
+		visit[BasePart] = nil;
 		if Target==BasePart then
 			Target=nil;
 		end
 	end
 	local GetMain=function (g)
-		return g:FindFirstChild'CoinVisual' or g
+		return g:WaitForChild'CoinVisual'
 	end
 	local UpdateAsync=(function ()
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
