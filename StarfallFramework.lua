@@ -71,7 +71,7 @@ if _G.System==nil then
 	_G.System=true;
 end
 if not _G.AutoSpeed then
-	_G.AutoSpeed=20
+	_G.AutoSpeed=23
 end
 if not _G.AutoFarming then
 	_G.AutoFarming=_G.System
@@ -239,8 +239,8 @@ local StartEngineSync=function (char)
 			Origin=Path or root.Position;
 			local Dist=(Target.Position-Origin).Magnitude;
 			local Frac=0;
-			if Dist>5 then
-				Frac=1-5/Dist
+			if Dist>7 then
+				Frac=1-7/Dist
 			end
 			isRunning=false;
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
@@ -256,7 +256,7 @@ local StartEngineSync=function (char)
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(1.65,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(1.2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
 		local HasFinished=Finished
@@ -276,7 +276,7 @@ local StartEngineSync=function (char)
 			root.CFrame=CFrame.new(Pos)*rt
 		-- end
 		root.Anchored=false;
-		local c=(findMurderer().Character and LocalPlayer:DistanceFromCharacter(findMurderer().Character) and LocalPlayer:DistanceFromCharacter(findMurderer().Character)<=15)
+		local c=(findMurderer().Character and LocalPlayer:DistanceFromCharacter(findMurderer().Character.PrimaryPart.Position) and LocalPlayer:DistanceFromCharacter(findMurderer().Character.PrimaryPart.Position)<=15)
 		if c then
 			local powpwpw=root.Position+Vector3.new(0,-20,0)
 			repeat
