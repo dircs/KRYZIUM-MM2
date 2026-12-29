@@ -239,8 +239,8 @@ local StartEngineSync=function (char)
 			Origin=Path or root.Position;
 			local Dist=(Target.Position-Origin).Magnitude;
 			local Frac=0;
-			if Dist>10 then
-				Frac=1-10/Dist
+			if Dist>5 then
+				Frac=1-5/Dist
 			end
 			isRunning=false;
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
@@ -256,7 +256,7 @@ local StartEngineSync=function (char)
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(2.3,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(1.65,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
 		local HasFinished=Finished
