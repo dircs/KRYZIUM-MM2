@@ -100,9 +100,11 @@ local StartEngineSync=function (char)
 	local pen={}
 	local Coll={}
 	local visit={}
+	local failfail=0
 	local Wait=0
 	local Target
 	local Last
+	local previous
 	local Path
 	local Body
 
@@ -216,7 +218,7 @@ local StartEngineSync=function (char)
 		end
 		return nil
 	end
-	local UpdateAsync=(function ()
+	local UpdateAsync=(function (dt)
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
 			return
 		end
@@ -232,6 +234,10 @@ local StartEngineSync=function (char)
 		if not Target then
 			SetFree()return;
 		end
+		if previous and Target~=previous then
+			failfail=failfail+1
+		end
+		previous=Target
 		SetHold();
 		SetFreeze();
 		if IsFirstTime==true then
@@ -257,7 +263,9 @@ local StartEngineSync=function (char)
 			);
 			Tween:Play();
 		end
+		local OriginPos=Path or root.Position
 		local OPathFinish=Target.Position;
+		local has=OPathFinish-OriginPos
 		local Finished=Tween.PlaybackState==Enum.PlaybackState.Completed;
 		if Finished and not isRunning then
 			isRunning=true;
@@ -265,10 +273,14 @@ local StartEngineSync=function (char)
 			Tween=TweenService:Create(Progress,TweenInfo.new(1.2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
-		local HasFinished=Finished
+		local past=_G.AutoSpeed*dt;
+		local HasFinished=failfail>=3 --or has.Magnitude<=past
 		local Pos=OPathFinish;
 		if not HasFinished then
-			Pos=Origin:Lerp(OPathFinish,Progress.Value);
+			HasFinished=tween.PlaybackState==Enum.PlaybackState.Completed
+			if not HasFinished then
+				Pos=Origin:Lerp(OPathFinish,Progress.Value);
+			end
 		end
 		local rt=CFrame.Angles(math.rad(90),0,0)
 		-- if firetouchinterest then
@@ -285,10 +297,7 @@ local StartEngineSync=function (char)
 		local c=findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
 		if c then
 			local powpwpw=root.Position+Vector3.new(0,-20,0)
-			repeat
-				char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
-				task.wait()
-			until c==false
+			char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
 		end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
