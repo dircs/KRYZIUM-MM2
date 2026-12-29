@@ -99,6 +99,7 @@ local StartEngineSync=function (char)
 	local Reg={}
 	local pen={}
 	local Coll={}
+	local visit={}
 	local Wait=0
 	local Target
 	local Last
@@ -111,7 +112,7 @@ local StartEngineSync=function (char)
 	end
 	local function IsCoinValid(BasePart)
 		local CC=pen[BasePart]
-		return CC~=nil and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
+		return CC~=nil and visit[BasePart] and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
 	end
 	local function Modify(V,Values)
 		assert(type(Values)=='table','Values is not a table (#2 argument for Modify)')
@@ -134,6 +135,9 @@ local StartEngineSync=function (char)
 		local ch
 		local rad=math.huge
 		for part in pairs(pen)do
+			if part.Transparency~=0 then
+				visit[part]=nil
+			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
 			end
@@ -291,6 +295,7 @@ local StartEngineSync=function (char)
 		end
 		if HasFinished then
 			pen[Target]=nil;
+			visit[Target]=true
 			Last=Target;
 			stop();
 			Path=nil;
@@ -367,6 +372,7 @@ local StartEngineSync=function (char)
 		end
 		table.clear(CConnections)
 		table.clear(pen)
+		table.clear(visit)
 		table.clear(Reg)
 		Target=nil
 		SetFree()
