@@ -174,7 +174,7 @@ local StartEngineSync=function (char)
 			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 			delay(1,function ()
-				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' then
+				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency~=0 then
 					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
 				end
 			end)
