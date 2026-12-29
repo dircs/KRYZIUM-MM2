@@ -209,7 +209,9 @@ local StartEngineSync=function (char)
 	end
 	local function Wipe(BasePart)
 		pen[BasePart]=nil;
-		visit[BasePart] = nil;
+		if table.getn(visit)~=0 then
+			if visit[BasePart] then visit[BasePart]=nil end
+		end
 		if Target==BasePart then
 			Target=nil;
 		end
