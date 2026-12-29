@@ -4,8 +4,68 @@ local Players=S('Players')
 local RunService=S('RunService')
 local TweenService=S('TweenService')
 local Workspace=S('Workspace')
+local ReplicatedStorage=S('ReplicatedStorage')
 
 local LocalPlayer=Players.LocalPlayer;
+
+
+local GameplayRemote=ReplicatedStorage:WaitForChild'Remotes':WaitForChild'Gameplay':WaitForChild('PlayerDataChanged',5);
+local LocalPlayer=Players.LocalPlayer
+local PlayerData={}
+local IsFirstTime=true
+GameplayRemote.OnClientEvent:Connect(function (Data)
+    PlayerData=Data
+	IsFirstTime=true;
+end)
+local function findMurderer()
+    for _, i in ipairs(game.Players:GetPlayers()) do
+        if i.Backpack:FindFirstChild("Knife") then
+            return i
+        end
+    end
+    for _, i in ipairs(game.Players:GetPlayers()) do
+        if not i.Character then continue end
+        if i.Character:FindFirstChild("Knife") then
+            return i
+        end
+    end
+    if PlayerData then
+        for player, data in PlayerData do
+            if data.Role == "Murderer" then
+                if game.Players:FindFirstChild(player) then
+                    return game.Players:FindFirstChild(player)
+                end
+            end
+        end
+    end
+    return nil
+end
+local function findSheriff()
+    for _, i in ipairs(game.Players:GetPlayers()) do
+        if i.Backpack:FindFirstChild("Gun") then
+            return i
+        end
+    end
+    for _, i in ipairs(game.Players:GetPlayers()) do
+        if not i.Character then continue end
+        if i.Character:FindFirstChild("Gun") then
+            return i
+        end
+    end
+    if PlayerData then
+        for player, data in PlayerData do
+            if data.Role == "Sheriff" then
+                if game.Players:FindFirstChild(player) then
+                    return game.Players:FindFirstChild(player)
+                end
+            end
+        end
+    end
+    return nil
+end
+
+
+
 
 if _G.System==nil then
 	_G.System=true;
@@ -24,6 +84,7 @@ firetouchinterest = missing("function", firetouchinterest)
 if not firetouchinterest then
 	warn('Some functions are disabled, but the script may run normally.')
 end
+local lasted=false
 local StartEngineSync=function (char)
 	if shutdown then
 		shutdown()
@@ -115,8 +176,10 @@ local StartEngineSync=function (char)
 		table.clear(Coll);
 		Body:Destroy();
 		Body=nil;
-		root.Anchored=false;
-		Humanoid.PlatformStand=false;
+		root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
+		delay(0.5,function ()
+			root.Anchored=true;
+		end)
 	end
 	local function SetFreeze()
 		local Animator=Humanoid:FindFirstChildOfClass'Animator';
@@ -144,6 +207,11 @@ local StartEngineSync=function (char)
 		end
 		Wait=0;
 		if not(Target and IsCoinValid(Target))then
+			Target=nil;
+			if not _G.System then
+				SetFree()
+				return
+			end
 			Target=GetNearest();
 		end
 		if not Target then
@@ -151,6 +219,9 @@ local StartEngineSync=function (char)
 		end
 		SetHold();
 		SetFreeze();
+		if IsFirstTime==true then
+			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
+		end
 		if targetWenn~=Target then
 			stop()
 			targetWenn=Target
@@ -287,7 +358,10 @@ local StartEngineSync=function (char)
 	Connect(Humanoid.Died:Once(ShutdownAsync))
 end
 
-LocalPlayer.CharacterAdded:Connect(StartEngineSync)
+LocalPlayer.CharacterAdded:Connect(function (Char)
+	IsFirstTime=false;
+	StartEngineSync(Char)
+end)
 if LocalPlayer.Character then
 	StartEngineSync(LocalPlayer.Character)
 end
