@@ -135,6 +135,9 @@ local StartEngineSync=function (char)
 			Target=nil;
 		end
 	end
+	local GetMain=function (g)
+		return g:FindFirstChild'CoinVisual' or g
+	end
 	local UpdateAsync=(function ()
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
 			return
@@ -173,11 +176,6 @@ local StartEngineSync=function (char)
 			Finished=false;
 			Tween=TweenService:Create(Progress,TweenInfo.new(1.5,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
-			delay(.6,function ()
-				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency~=0 then
-					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
-				end
-			end)
 		end
 		local HasFinished=Finished
 		local Pos=OPathFinish;
@@ -187,6 +185,11 @@ local StartEngineSync=function (char)
 		local rt=CFrame.Angles(math.rad(90),0,0)
 		if firetouchinterest then
 			root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
+			if Finished then
+				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
+					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart')
+				end
+			end
 		else
 			root.CFrame=CFrame.new(Pos)*rt
 		end
@@ -235,13 +238,15 @@ local StartEngineSync=function (char)
 			end
 		end)))
 		table.insert(props,Connect(CCInner.ChildAdded:Connect(function (item)
-			if item:IsA'BasePart' and item:FindFirstChild'CoinVisual' then
-				Add(item,CCInner)
-			end
+			local m=GetMain(item)
+			Add(m,CCInner)
 		end)))
-		table.insert(props,Connect(CCInner.DescendantRemoving:Connect(Wipe)))
+		table.insert(props,Connect(CCInner.ChildRemoved:Connect(function (v)
+			local m=GetMain(v)
+			Wipe(m)
+		end)))
 		for _,item in ipairs(CCInner:GetDescendants())do
-			if item:IsA'BasePart' and item:FindFirstChild'CoinVisual' then
+			if item:IsA'BasePart' then
 				Add(item,CCInner)
 			end
 		end
