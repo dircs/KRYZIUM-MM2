@@ -298,7 +298,7 @@ local StartEngineSync=function (char)
 			root.CFrame=CFrame.new(Pos)*rt
 		-- end
 		root.Anchored=false;
-		local c=findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
+		local c=findMurderer()~=LocalPlayer and findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
 		if c then
 			local powpwpw=root.Position+Vector3.new(0,-20,0)
 			char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
