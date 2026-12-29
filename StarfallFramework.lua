@@ -278,6 +278,7 @@ local StartEngineSync=function (char)
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
+		root.Anchored=false;
 		for _,obj in pairs(char:GetChildren())do
 			if obj:IsA'BasePart' then
 				obj.CanCollide=false;
