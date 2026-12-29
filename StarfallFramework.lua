@@ -278,8 +278,8 @@ local StartEngineSync=function (char)
 			Tween:Play();
 		end
 		local past=_G.AutoSpeed*dt;
-		local HasFinished=failures>=3 --or has.Magnitude<=past
-		local Pos=OPathFinish;
+		local HasFinished=failures>=5 --or has.Magnitude<=past
+		local Pos=OPathFinish+Vector3.new(0,5,0);
 		if not HasFinished then
 			HasFinished=Tween.PlaybackState==Enum.PlaybackState.Completed
 			if not HasFinished then
