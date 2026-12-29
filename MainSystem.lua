@@ -14,7 +14,7 @@ local window = Kryzium:MakeWindow({
     Image = 'Default',
     Name = 'Kryzium UI',
     DiscordLink = 'https://discord.gg/aA123',
-    Author = 'dircs',
+    Author = 'Kryzi',
     Discord = false,
     Notifications = true
 })
@@ -24,8 +24,11 @@ local Grind = window:MakeTab({Title = 'Grind', Image = 119632231820688})
 local Runtime = window:MakeTab({Title = 'Runtime', Image = 94178616579591})
 
 local GameplayRemote=ReplicatedStorage:WaitForChild'Remotes':WaitForChild'Gameplay':WaitForChild('PlayerDataChanged',5);
+local LocalPlayer=Players.LocalPlayer
 local PlayerData={}
 local IsESP=false
+local CanReset=true
+local CanChange=false
 GameplayRemote.OnClientEvent:Connect(function (Data)
     PlayerData=Data
     if IsESP then
@@ -100,49 +103,74 @@ function LoadExtrasensoryPerceptionAsync(arg2)
     end;
     if arg2 then return end
     for _, Player in ipairs(List)do
-        task.spawn(function ()
-            if findMurderer()==Player then
-                local Highlight=Make('Highlight',{
-                    FillColor=Color3.fromRGB(255, 97, 97);
-                    OutlineColor=Color3.fromRGB(122, 29, 29);
-                    Adornee=Player;
-                    Parent=ESPFolder;
-                })
-            elseif findSheriff()==Player then
-                local Highlight=Make('Highlight',{
-                    FillColor=Color3.fromRGB(97, 97, 255);
-                    OutlineColor=Color3.fromRGB(47, 48, 118);
-                    Adornee=Player;
-                    Parent=ESPFolder;
-                })
-            else
-                local Highlight=Make('Highlight',{
-                    FillColor=Color3.fromRGB(198, 198, 198);
-                    OutlineColor=Color3.fromRGB(67, 67, 67);
-                    Adornee=Player;
-                    Parent=ESPFolder;
-                })
-            end
-        end)
+        if findMurderer()==Player then
+            local Highlight=Make('Highlight',{
+                FillColor=Color3.fromRGB(255, 97, 97);
+                OutlineColor=Color3.fromRGB(122, 29, 29);
+                Adornee=Player.Character;
+                Parent=ESPFolder;
+            })
+        elseif findSheriff()==Player then
+            local Highlight=Make('Highlight',{
+                FillColor=Color3.fromRGB(97, 97, 255);
+                OutlineColor=Color3.fromRGB(47, 48, 118);
+                Adornee=Player.Character;
+                Parent=ESPFolder;
+            })
+        else
+            local Highlight=Make('Highlight',{
+                FillColor=Color3.fromRGB(198, 198, 198);
+                OutlineColor=Color3.fromRGB(67, 67, 67);
+                Adornee=Player.Character;
+                Parent=ESPFolder;
+            })
+        end
     end
 end
 
-Main:MakeToggle({
-    Title = 'ESP',
-    Toggle = false,
-    Callback = function(Value)
-        if Value==true then
-            task.spawn(function ()
-                while Value do
-                    LoadExtrasensoryPerceptionAsync();
-                    task.wait(1)
-                end
-            end)
-        elseif Value==false then
-            LoadExtrasensoryPerceptionAsync(true)
+local function ToggleAutoFarm(Bool)
+    _G.System=Bool;
+    local Container=game:GetService("Players").LocalPlayer.PlayerGui.MainGUI.Game.CoinBags.Container
+    if Container then
+        for _,v in pairs(Container:GetChildren())do
+            if v.ClassName=='Frame' and v:FindFirstChild('Full') and LocalPlayer.Character then
+                v:FindFirstChild'Full':GetPropertyChangedSignal('Visible'):Once(function ()
+                    if LocalPlayer.Character then
+                        if findMurderer()==LocalPlayer then
+                            print('player is the murderer, resetting after finish')
+                            LocalPlayer.Character.Humanoid.Health=0
+                            return
+                        end
+                        if PlayerData then
+                            for player, data in PlayerData do
+                                if player.Character then
+                                    player.Character.Humanoid.Died:Once(function ()
+                                        print('died, connecting...')
+                                        if data.Role=='Murderer' then
+                                            print('player was the murderer so no need to reset')
+                                            return
+                                        elseif table.getn(PlayerData)<=2 then
+                                            print('there\'s only 2 players ingame, resetting')
+                                            LocalPlayer.Character.Humanoid.Health=0
+                                            return
+                                        end
+                                    end)
+                                end
+                            end
+                        end
+                    end
+                end)
+            end
         end
     end
-})
+end
+
+LocalPlayer.CharacterAdded:Connect(function (Character)
+    if CanChange then
+        ToggleAutoFarm(true)
+    end
+end)
+
 Main:MakeSlider({
     Title = 'Change Player Speed',
     Value = 16,
@@ -175,11 +203,18 @@ Main:MakeSlider({
     end
 })
 Grind:MakeToggle({
+    Title = 'Reset after finishing',
+    Toggle = false,
+    Callback = function(Value)
+        CanReset=Value
+    end
+})
+Grind:MakeToggle({
     Title = 'Auto Farm',
     Toggle = false,
     Callback = function(Value)
-        print(Value)
-        _G.System=Value
+        CanChange=Value
+        ToggleAutoFarm(Value)
     end
 })
 Main:MakeSlider({
@@ -190,6 +225,23 @@ Main:MakeSlider({
     Callback = function(Value)
         print(Value)
         _G.AutoSpeed=Value
+    end
+})
+Main:MakeToggle({
+    Title = 'ESP',
+    Toggle = false,
+    Callback = function(Value)
+        IsESP=Value
+        if Value==true then
+            task.spawn(function ()
+                LoadExtrasensoryPerceptionAsync();
+                Players.PlayerAdded:Connect(function (Player)
+                    LoadExtrasensoryPerceptionAsync()
+                end)
+            end)
+        elseif Value==false then
+            LoadExtrasensoryPerceptionAsync(true)
+        end
     end
 })
 Runtime:MakeToggle({
