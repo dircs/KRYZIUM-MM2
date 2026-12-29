@@ -180,7 +180,7 @@ local StartEngineSync=function (char)
 		Body:Destroy();
 		Body=nil;
 		if _G.AutoFarming==false then
-			root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
+			root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X,root.Position.Y-20,root.Position.Z))
 			delay(0.5,function ()
 				root.Anchored=true;
 			end)
@@ -275,10 +275,18 @@ local StartEngineSync=function (char)
 		-- else
 			root.CFrame=CFrame.new(Pos)*rt
 		-- end
+		root.Anchored=false;
+		local c=(findMurderer().Character and LocalPlayer:DistanceFromCharacter(findMurderer().Character) and LocalPlayer:DistanceFromCharacter(findMurderer().Character)<=15)
+		if c then
+			local powpwpw=root.Position+Vector3.new(0,-20,0)
+			repeat
+				char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
+				task.wait()
+			until c==false
+		end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
-		root.Anchored=false;
 		for _,obj in pairs(char:GetChildren())do
 			if obj:IsA'BasePart' then
 				obj.CanCollide=false;
