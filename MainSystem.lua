@@ -1,90 +1,58 @@
-if not game:IsLoaded() then
-    game.Loaded:Wait()
+local S=function(x) return game:GetService(x) end
+
+local Players=S('Players')
+local RunService=S('RunService')
+local TweenService=S('TweenService')
+local Workspace=S('Workspace')
+
+local LocalPlayer=Players.LocalPlayer;
+
+if _G.System==nil then
+	_G.System=true;
 end
-
-local S=function(x) return game:GetService(x) end;
-
-local Players=S('Players');
-local ReplicatedStorage=S('ReplicatedStorage')
-
-local Kryzium = loadstring(Game:HttpGet'https://kryzium.vercel.app/raw/script')();
-local Framework = loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/KRYZIUM-MM2/refs/heads/main/StarfallFramework.lua')();
-
-local window = Kryzium:MakeWindow({
-    Image = 'Default',
-    Name = 'Kryzium UI',
-    DiscordLink = 'https://discord.gg/aA123',
-    Author = 'Kryzi',
-    Discord = false,
-    Notifications = true
-})
-
-local Main = window:MakeTab({Title = 'Main', Image = 123671409176651})
-local Grind = window:MakeTab({Title = 'Grind', Image = 119632231820688})
-local Runtime = window:MakeTab({Title = 'Runtime', Image = 94178616579591})
-
-local GameplayRemote=ReplicatedStorage:WaitForChild'Remotes':WaitForChild'Gameplay':WaitForChild('PlayerDataChanged',5);
-local LocalPlayer=Players.LocalPlayer
-local PlayerData={}
-local IsESP=false
-local CanReset=true
-local CanChange=false
-GameplayRemote.OnClientEvent:Connect(function (Data)
-    PlayerData=Data
-    if IsESP then
-        LoadExtrasensoryPerceptionAsync()
-    end
-end)
-local function findMurderer()
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if i.Backpack:FindFirstChild("Knife") then
-            return i
-        end
-    end
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if not i.Character then continue end
-        if i.Character:FindFirstChild("Knife") then
-            return i
-        end
-    end
-    if PlayerData then
-        for player, data in PlayerData do
-            if data.Role == "Murderer" then
-                if game.Players:FindFirstChild(player) then
-                    return game.Players:FindFirstChild(player)
-                end
-            end
-        end
-    end
-    return nil
+if not _G.AutoSpeed then
+	_G.AutoSpeed=20
 end
-local function findSheriff()
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if i.Backpack:FindFirstChild("Gun") then
-            return i
-        end
-    end
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if not i.Character then continue end
-        if i.Character:FindFirstChild("Gun") then
-            return i
-        end
-    end
-    if PlayerData then
-        for player, data in PlayerData do
-            if data.Role == "Sheriff" then
-                if game.Players:FindFirstChild(player) then
-                    return game.Players:FindFirstChild(player)
-                end
-            end
-        end
-    end
-    return nil
+local shutdown
+--(credits)Infinite Yield (opensource OP commands panel)
+function missing(t, f, fallback)
+	if type(f) == t then return f end
+	return fallback
 end
+firetouchinterest = missing("function", firetouchinterest)
+
+if not firetouchinterest then
+	warn('Some functions are disabled, but the script may run normally.')
+end
+local StartEngineSync=function (char)
+	if shutdown then
+		shutdown()
+	end
+	local Humanoid=char:WaitForChild'Humanoid';
+	local root=char:WaitForChild'HumanoidRootPart';
+	if Humanoid.Health<=0 then return end
+	local CConnections={}
+	local Reg={}
+	local pen={}
+	local Coll={}
+	local Wait=0
+	local Target
+	local Last
+	local Path
+	local Body
+
+	local function Connect(RBXScriptConnection)
+		table.insert(CConnections,RBXScriptConnection)
+		return RBXScriptConnection
+	end
+	local function IsCoinValid(BasePart)
+		local CC=pen[BasePart]
+		return CC~=nil and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
+	end
 	local function Modify(V,Values)
 		assert(type(Values)=='table','Values is not a table (#2 argument for Modify)')
 		for i,v in pairs(Values)do
-			if type(i)=='Number' then
+			if type(i)=='number' then
 				V.Parent=v
 			else
 				V[i]=v
@@ -95,159 +63,232 @@ end
 	local Make=function (arg1,arg2)
 		return Modify(Instance.new(tostring(arg1)),arg2)
 	end
-local ESPFolder=Make('Folder',{Parent=S('CoreGui')})
-function LoadExtrasensoryPerceptionAsync(arg2)
-    local List=Players:GetPlayers();
-    for _,v in pairs(ESPFolder:GetChildren())do
-        v:Destroy();
-    end;
-    if arg2 then return end
-    for _, Player in ipairs(List)do
-        if findMurderer()==Player then
-            local Highlight=Make('Highlight',{
-                FillColor=Color3.fromRGB(255, 97, 97);
-                OutlineColor=Color3.fromRGB(122, 29, 29);
-                Adornee=Player.Character;
-                Parent=ESPFolder;
-            })
-        elseif findSheriff()==Player then
-            local Highlight=Make('Highlight',{
-                FillColor=Color3.fromRGB(97, 97, 255);
-                OutlineColor=Color3.fromRGB(47, 48, 118);
-                Adornee=Player.Character;
-                Parent=ESPFolder;
-            })
-        else
-            local Highlight=Make('Highlight',{
-                FillColor=Color3.fromRGB(198, 198, 198);
-                OutlineColor=Color3.fromRGB(67, 67, 67);
-                Adornee=Player.Character;
-                Parent=ESPFolder;
-            })
-        end
-    end
+	local GetMagnitude=function (BasePart)
+		return(BasePart.Position-root.Position).Magnitude
+	end
+	local GetNearest=function ()
+		local ch
+		local rad=math.huge
+		for part in pairs(pen)do
+			if IsCoinValid(part)and GetMagnitude(part)<rad then
+				ch,rad=part,GetMagnitude(part)
+			end
+		end
+		return ch
+	end
+	local GetAwaiting=function (p)
+		local min=5
+		local w=0.5
+		for part in pairs(pen)do
+			if IsCoinValid(p) then
+				min=math.min(min,(part.Position-p).Magnitude)
+			end
+		end
+		local pox=1-min/5
+		return w+(2-w)*pox
+	end
+
+	local Tween,Progress,targetWenn,Origin
+	local isRunning=false;
+	local function stop()
+		if Tween then
+			Tween:Cancel()
+			Progress:Destroy()
+		end
+		Tween,Progress,targetWenn=nil,nil,nil
+	end
+	local function SetHold()
+		if Body then return end
+		Body=Make('BodyVelocity',{
+			MaxForce=Vector3.new(math.huge,math.huge,math.huge);
+			Velocity=Vector3.zero;
+			Parent=root;
+		})
+	end
+	local function SetFree()
+		if not Body then return end
+		stop()
+		Path=nil;
+		for part in pairs(Coll)do
+			part.CanCollide=true
+		end
+		table.clear(Coll);
+		Body:Destroy();
+		Body=nil;
+		root.Anchored=false;
+		Humanoid.PlatformStand=false;
+	end
+	local function SetFreeze()
+		local Animator=Humanoid:FindFirstChildOfClass'Animator';
+		if Animator then
+			for _,fx in ipairs(Animator:GetPlayingAnimationTracks())do
+				fx:Stop(0)
+			end
+		end
+	end
+	local function Add(BasePart,CoinContainer)
+		pen[BasePart]=CoinContainer
+	end
+	local function Wipe(BasePart)
+		pen[BasePart]=nil;
+		if Target==BasePart then
+			Target=nil;
+		end
+	end
+	local GetMain=function (g)
+		return g:FindFirstChild'CoinVisual' or g
+	end
+	local UpdateAsync=(function ()
+		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
+			return
+		end
+		Wait=0;
+		if not(Target and IsCoinValid(Target))then
+			Target=GetNearest();
+		end
+		if not Target then
+			SetFree()return;
+		end
+		SetHold();
+		SetFreeze();
+		if targetWenn~=Target then
+			stop()
+			targetWenn=Target
+			Origin=Path or root.Position;
+			local Dist=(Target.Position-Origin).Magnitude;
+			local Frac=0;
+			if Dist>10 then
+				Frac=1-10/Dist
+			end
+			isRunning=false;
+			Progress=Make('NumberValue',{Parent=S('Lighting')})
+			Tween=TweenService:Create(
+				Progress,
+				TweenInfo.new(math.max(Dist*Frac/_G.AutoSpeed,0.05),Enum.EasingStyle.Linear),
+				{Value=Frac}
+			);
+			Tween:Play();
+		end
+		local OPathFinish=Target.Position;
+		local Finished=Tween.PlaybackState==Enum.PlaybackState.Completed;
+		if Finished and not isRunning then
+			isRunning=true;
+			Finished=false;
+			Tween=TweenService:Create(Progress,TweenInfo.new(1.5,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween:Play();
+		end
+		local HasFinished=Finished
+		local Pos=OPathFinish;
+		if not HasFinished then
+			Pos=Origin:Lerp(OPathFinish,Progress.Value);
+		end
+		local rt=CFrame.Angles(math.rad(90),0,0)
+		if firetouchinterest then
+			root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
+			if Finished then
+				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
+					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart')
+				end
+			end
+		else
+			root.CFrame=CFrame.new(Pos)*rt
+		end
+		Path=Pos;
+		root.AssemblyLinearVelocity=Vector3.zero;
+		root.AssemblyAngularVelocity=Vector3.zero;
+		for _,obj in pairs(char:GetChildren())do
+			if obj:IsA'BasePart' then
+				obj.CanCollide=false;
+			end
+		end
+		if HasFinished then
+			pen[Target]=nil;
+			Last=Target;
+			stop();
+			Path=nil;
+			Target=nil;
+			Wait=os.clock()+GetAwaiting(OPathFinish)
+			root.Anchored=true;
+			stop();
+		end
+	end)
+	local function BindContainers(CCInner)
+		if not _G.System or Reg[CCInner] then
+			return
+		end
+		Reg[CCInner]=true
+		local props={};
+		local function Remove()
+			for _,c in ipairs(props)do
+				if typeof(c)=='RBXScriptConnection' then
+					c:Disconnect();
+				end
+			end
+			Reg[CCInner]=nil;
+			for BasePart,Parent in pairs(pen)do
+				if Parent==CCInner then
+					Wipe(BasePart);
+				end
+			end
+		end
+		table.insert(props,Connect(CCInner.Destroying:Once(Remove)))
+		table.insert(props,Connect(CCInner.AncestryChanged:Connect(function ()
+			if not CCInner:IsDescendantOf(Workspace) then
+				Remove()
+			end
+		end)))
+		table.insert(props,Connect(CCInner.ChildAdded:Connect(function (item)
+			local m=GetMain(item)
+			Add(m,CCInner)
+		end)))
+		table.insert(props,Connect(CCInner.ChildRemoved:Connect(function (v)
+			local m=GetMain(v)
+			Wipe(m)
+		end)))
+		for _,item in ipairs(CCInner:GetDescendants())do
+			if item:IsA'BasePart' then
+				Add(item,CCInner)
+			end
+		end
+	end
+	Connect(Workspace.ChildAdded:Connect(function (obj)
+		if obj==char then return end
+		Connect(obj.ChildAdded:Connect(function (Children)
+			if Children.Name=='CoinContainer' then
+				BindContainers(Children)
+			end
+		end))
+		local CCInner=obj:FindFirstChild('CoinContainer');
+		if CCInner then
+			BindContainers(CCInner)
+		end
+	end))
+	Connect(RunService.Stepped:Connect(function ()
+		if not Body then return end
+		for _,part in ipairs(char:GetDescendants())do
+			if part:IsA'BasePart' and part.CanCollide then
+				Coll[part]=true;
+				part.CanCollide=false;
+			end
+		end
+	end))
+	Connect(RunService.Heartbeat:Connect(UpdateAsync))
+	local function ShutdownAsync()
+		for _, connection in ipairs(CConnections)do
+			connection:Disconnect();
+		end
+		table.clear(CConnections)
+		table.clear(pen)
+		table.clear(Reg)
+		Target=nil
+		SetFree()
+	end
+	shutdown=ShutdownAsync
+	Connect(Humanoid.Died:Once(ShutdownAsync))
 end
 
-local function ToggleAutoFarm(Bool)
-    _G.System=Bool;
-    local Container=game:GetService("Players").LocalPlayer.PlayerGui.MainGUI.Game.CoinBags.Container
-    if Container then
-        for _,v in pairs(Container:GetChildren())do
-            if v.ClassName=='Frame' and v:FindFirstChild('Full') and LocalPlayer.Character then
-                v:FindFirstChild'Full':GetPropertyChangedSignal('Visible'):Once(function ()
-                    if LocalPlayer.Character then
-                        if findMurderer()==LocalPlayer then
-                            print('player is the murderer, resetting after finish')
-                            LocalPlayer.Character.Humanoid.Health=0
-                            return
-                        end
-                        if PlayerData then
-                            for player, data in PlayerData do
-                                if player.Character then
-                                    player.Character.Humanoid.Died:Once(function ()
-                                        print('died, connecting...')
-                                        if data.Role=='Murderer' then
-                                            print('player was the murderer so no need to reset')
-                                            return
-                                        elseif table.getn(PlayerData)<=2 then
-                                            print('there\'s only 2 players ingame, resetting')
-                                            LocalPlayer.Character.Humanoid.Health=0
-                                            return
-                                        end
-                                    end)
-                                end
-                            end
-                        end
-                    end
-                end)
-            end
-        end
-    end
+LocalPlayer.CharacterAdded:Connect(StartEngineSync)
+if LocalPlayer.Character then
+	StartEngineSync(LocalPlayer.Character)
 end
-
-LocalPlayer.CharacterAdded:Connect(function (Character)
-    if CanChange then
-        ToggleAutoFarm(true)
-    end
-end)
-
-Main:MakeSlider({
-    Title = 'Change Player Speed',
-    Value = 16,
-    MinValue = 0,
-    MaxValue = 100,
-    Callback = function(Value)
-        if game.Players.LocalPlayer.Character then
-            game:GetService'Players'.LocalPlayer.Character.Humanoid.WalkSpeed=Value
-        end
-    end
-})
-Main:MakeSlider({
-    Title = 'Change Player JumpPower',
-    Value = 50,
-    MinValue = 0,
-    MaxValue = 1000,
-    Callback = function(Value)
-        if game.Players.LocalPlayer.Character then
-            game:GetService'Players'.LocalPlayer.Character.Humanoid.JumpPower=Value
-        end
-    end
-})
-Main:MakeSlider({
-    Title = 'Change Gravity',
-    Value = 192.6,
-    MinValue = 0,
-    MaxValue = 100,
-    Callback = function(Value)
-        workspace.Gravity=Value
-    end
-})
-Grind:MakeToggle({
-    Title = 'Reset after finishing',
-    Toggle = false,
-    Callback = function(Value)
-        CanReset=Value
-    end
-})
-Grind:MakeToggle({
-    Title = 'Auto Farm',
-    Toggle = false,
-    Callback = function(Value)
-        CanChange=Value
-        ToggleAutoFarm(Value)
-    end
-})
-Main:MakeSlider({
-    Title = 'Change Auto Speed',
-    Value = 20,
-    MinValue = 0,
-    MaxValue = 1000,
-    Callback = function(Value)
-        print(Value)
-        _G.AutoSpeed=Value
-    end
-})
-Main:MakeToggle({
-    Title = 'ESP',
-    Toggle = false,
-    Callback = function(Value)
-        IsESP=Value
-        if Value==true then
-            task.spawn(function ()
-                LoadExtrasensoryPerceptionAsync();
-                Players.PlayerAdded:Connect(function (Player)
-                    LoadExtrasensoryPerceptionAsync()
-                end)
-            end)
-        elseif Value==false then
-            LoadExtrasensoryPerceptionAsync(true)
-        end
-    end
-})
-Runtime:MakeToggle({
-    Title = 'Toggle 3D Rendering',
-    Toggle = false,
-    Callback = function(Value)
-        print('Current state:', Value)
-    end
-})
+print('StartEngineSync')
