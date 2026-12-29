@@ -138,9 +138,9 @@ local StartEngineSync=function (char)
 		local rad=math.huge
 		for part in pairs(pen)do
 			if part.Transparency~=0 then
-				if table.getn(visit)~=0 then
-					if visit[part] then visit[part]=nil end
-				end
+				pcall(function (...)
+					visit[part]=nil
+				end)
 			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
@@ -208,10 +208,10 @@ local StartEngineSync=function (char)
 		pen[BasePart]=CoinContainer
 	end
 	local function Wipe(BasePart)
-		pen[BasePart]=nil;
-		if table.getn(visit)~=0 then
-			if visit[BasePart] then visit[BasePart]=nil end
-		end
+		pcall(function (...)
+			pen[BasePart]=nil;
+			visit[BasePart]=nil
+		end)
 		if Target==BasePart then
 			Target=nil;
 		end
