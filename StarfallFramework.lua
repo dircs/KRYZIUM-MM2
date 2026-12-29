@@ -173,11 +173,11 @@ local StartEngineSync=function (char)
 			Finished=false;
 			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
-			delay(.5,function ()
-				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency~=0 then
-					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
-				end
-			end)
+			-- delay(.5,function ()
+			-- 	if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency~=0 then
+			-- 		firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
+			-- 	end
+			-- end)
 		end
 		local HasFinished=Finished
 		local Pos=OPathFinish;
@@ -186,11 +186,11 @@ local StartEngineSync=function (char)
 		end
 		local rt=CFrame.Angles(math.rad(90),0,0)
 		--root.CFrame=CFrame.new(Pos+Vector3.new(0,-5,0))*rt commented if supports or not (firetouchinterest)
-		if firetouchinterest then
-			root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
-		else
-			root.CFrame=CFrame.new(Pos)
-		end
+		-- if firetouchinterest then
+		-- 	root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
+		-- else
+			root.CFrame=CFrame.new(Pos)*rt
+		-- end
 		Path=Pos;
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
