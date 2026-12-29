@@ -138,7 +138,9 @@ local StartEngineSync=function (char)
 		local rad=math.huge
 		for part in pairs(pen)do
 			if part.Transparency~=0 then
-				visit[part]=nil
+				if table.getn(visit)~=0 then
+					if visit[part] then visit[part]=nil end
+				end
 			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
