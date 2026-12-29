@@ -171,9 +171,9 @@ local StartEngineSync=function (char)
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(1.5,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
-			delay(1,function ()
+			delay(.6,function ()
 				if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency~=0 then
 					firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
 				end
