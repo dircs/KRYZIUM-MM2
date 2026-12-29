@@ -31,6 +31,9 @@ local CanReset=true
 local CanChange=false
 GameplayRemote.OnClientEvent:Connect(function (Data)
     PlayerData=Data
+    if CanChange then
+        _G.AutoFarming=true
+    end
     if IsESP then
         LoadExtrasensoryPerceptionAsync()
     end
@@ -135,6 +138,7 @@ local function ToggleAutoFarm(Bool)
         for _,v in pairs(Container:GetChildren())do
             if v.ClassName=='Frame' and v:FindFirstChild('Full') and LocalPlayer.Character then
                 v:FindFirstChild'Full':GetPropertyChangedSignal('Visible'):Once(function ()
+                    _G.AutoFarming=false;
                     if LocalPlayer.Character then
                         if findMurderer()==LocalPlayer then
                             print('player is the murderer, resetting after finish')
