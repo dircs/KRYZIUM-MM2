@@ -144,6 +144,10 @@ local function ToggleAutoFarm(Bool)
                             print('player is the murderer, resetting after finish')
                             LocalPlayer.Character.Humanoid.Health=0
                             return
+                        elseif table.getn(PlayerData)<=2 then
+                            print('there\'s only 2 players ingame, resetting')
+                            LocalPlayer.Character.Humanoid.Health=0
+                            return
                         end
                         if PlayerData then
                             for player, data in PlayerData do
