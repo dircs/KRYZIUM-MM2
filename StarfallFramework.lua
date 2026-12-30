@@ -7,7 +7,7 @@ local Workspace=S('Workspace')
 local ReplicatedStorage=S('ReplicatedStorage')
 
 local LocalPlayer=Players.LocalPlayer;
---updateeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+--5
 
 local GameplayRemote=ReplicatedStorage:WaitForChild'Remotes':WaitForChild'Gameplay':WaitForChild('PlayerDataChanged',5);
 local LocalPlayer=Players.LocalPlayer
