@@ -8,6 +8,7 @@ local ReplicatedStorage=S('ReplicatedStorage')
 
 local LocalPlayer=Players.LocalPlayer;
 
+
 local GameplayRemote=ReplicatedStorage:WaitForChild'Remotes':WaitForChild'Gameplay':WaitForChild('PlayerDataChanged',5);
 local LocalPlayer=Players.LocalPlayer
 local PlayerData={}
@@ -70,10 +71,7 @@ if _G.System==nil then
 	_G.System=true;
 end
 if not _G.AutoSpeed then
-	_G.AutoSpeed=23
-end
-if not _G.AutoFarming then
-	_G.AutoFarming=_G.System
+	_G.AutoSpeed=20
 end
 local shutdown
 --(credits)Infinite Yield (opensource OP commands panel)
@@ -87,6 +85,15 @@ if not firetouchinterest then
 	warn('Some functions are disabled, but the script may run normally.')
 end
 local lasted=false
+function anim2track(asset_id)
+	local objs=game:GetObjects(asset_id)
+	for i=1,#objs do
+		if objs[i]:IsA("Animation")then
+			return objs[i].AnimationId
+		end
+	end
+	return asset_id
+end
 local StartEngineSync=function (char)
 	if shutdown then
 		shutdown()
@@ -98,12 +105,9 @@ local StartEngineSync=function (char)
 	local Reg={}
 	local pen={}
 	local Coll={}
-	local visit={}
-	local failures=0
 	local Wait=0
 	local Target
 	local Last
-	local previous
 	local Path
 	local Body
 
@@ -113,7 +117,7 @@ local StartEngineSync=function (char)
 	end
 	local function IsCoinValid(BasePart)
 		local CC=pen[BasePart]
-		return CC~=nil and not visit[BasePart] and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
+		return CC~=nil and BasePart.Transparency==0 and CC:IsDescendantOf(Workspace)and BasePart:IsDescendantOf(CC)
 	end
 	local function Modify(V,Values)
 		assert(type(Values)=='table','Values is not a table (#2 argument for Modify)')
@@ -136,11 +140,6 @@ local StartEngineSync=function (char)
 		local ch
 		local rad=math.huge
 		for part in pairs(pen)do
-			if part.Transparency~=0 then
-				pcall(function (...)
-					visit[part]=nil
-				end)
-			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
 			end
@@ -186,14 +185,10 @@ local StartEngineSync=function (char)
 		table.clear(Coll);
 		Body:Destroy();
 		Body=nil;
-		if _G.AutoFarming==false then
-			root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X,root.Position.Y-20,root.Position.Z))
-			delay(0.5,function ()
-				root.Anchored=true;
-			end)
-		else
-			root.Anchored=true
-		end
+		root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
+		delay(0.5,function ()
+			root.Anchored=true;
+		end)
 	end
 	local function SetFreeze()
 		local Animator=Humanoid:FindFirstChildOfClass'Animator';
@@ -202,30 +197,28 @@ local StartEngineSync=function (char)
 				fx:Stop(0)
 			end
 		end
+        local load=anim2track('rbxassetid://110348711077449');
+        local AnimIn=Make('Animation',{Parent=S'Lighting',AnimationId=load})
+        if char and char:FindFirstChild'Humanoid' then
+            local Hide=char:FindFirstChild'Humanoid':LoadAnimation(AnimIn)
+            Hide.Priority=Enum.AnimationPriority.Action;
+            Hide:Play();
+        end
 	end
 	local function Add(BasePart,CoinContainer)
 		pen[BasePart]=CoinContainer
 	end
 	local function Wipe(BasePart)
-		pcall(function (...)
-			pen[BasePart]=nil;
-			visit[BasePart]=nil
-		end)
+		pen[BasePart]=nil;
 		if Target==BasePart then
 			Target=nil;
 		end
 	end
 	local GetMain=function (g)
-		if g and g:FindFirstChild'CoinVisual' then
-			return g:FindFirstChild'CoinVisual';
-		end
-		return nil
+		return g:FindFirstChild'CoinVisual' or g
 	end
-	local UpdateAsync=(function (dt)
+	local UpdateAsync=(function ()
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
-			return
-		end
-		if _G.AutoFarming==false then
 			return
 		end
 		Wait=0;
@@ -237,16 +230,12 @@ local StartEngineSync=function (char)
 		if not Target then
 			SetFree()return;
 		end
-		if previous and Target~=previous then
-			failures=failures+1
-		end
-		previous=Target
 		SetHold();
 		SetFreeze();
 		if IsFirstTime==true then
 			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
-			IsFirstTime=false;
-			return
+            IsFirstTime=false;
+            return
 		end
 		if targetWenn~=Target then
 			stop()
@@ -254,8 +243,8 @@ local StartEngineSync=function (char)
 			Origin=Path or root.Position;
 			local Dist=(Target.Position-Origin).Magnitude;
 			local Frac=0;
-			if Dist>7 then
-				Frac=1-7/Dist
+			if Dist>10 then
+				Frac=1-10/Dist
 			end
 			isRunning=false;
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
@@ -266,43 +255,24 @@ local StartEngineSync=function (char)
 			);
 			Tween:Play();
 		end
-		local OriginPos=Path or root.Position
 		local OPathFinish=Target.Position;
-		local has=OPathFinish-OriginPos
 		local Finished=Tween.PlaybackState==Enum.PlaybackState.Completed;
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(1.2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(2,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
-		local past=_G.AutoSpeed*dt;
-		local HasFinished=failures>=10 --or has.Magnitude<=past
-		local Pos=OPathFinish
+		local HasFinished=Finished
+		local Pos=OPathFinish;
 		if not HasFinished then
-			HasFinished=Tween.PlaybackState==Enum.PlaybackState.Completed
-			if not HasFinished then
-				Pos=Origin:Lerp(OPathFinish,Progress.Value);
-			end
+			Pos=Origin:Lerp(OPathFinish,Progress.Value);
 		end
 		local rt=CFrame.Angles(math.rad(90),0,0)
-		-- if firetouchinterest then
-		-- 	root.CFrame=CFrame.new(Pos+Vector3.new(0,-3,0))*rt
-		-- 	if Finished then
-		-- 		if firetouchinterest and char and char:FindFirstChild'HumanoidRootPart' and Target and Target.Transparency==0 then
-		-- 			firetouchinterest(Target,char:FindFirstChild'HumanoidRootPart',1)
-		-- 		end
-		-- 	end
-		-- else
-			root.CFrame=CFrame.new(Pos)*rt
-		-- end
-		root.Anchored=false;
-		-- local c=findMurderer()~=LocalPlayer and findMurderer().Character and (findMurderer().Character.PrimaryPart.Position-char.PrimaryPart.Position).magnitude<=15
-		-- if c then
-		-- 	local powpwpw=root.Position+Vector3.new(0,-20,0)
-		-- 	char:SetPrimaryPartCFrame(root.CFrame+powpwpw)
-		-- end
+        
 		Path=Pos;
+        root.Anchored=false;
+		root.CFrame=CFrame.new(Pos)--*rt
 		root.AssemblyLinearVelocity=Vector3.zero;
 		root.AssemblyAngularVelocity=Vector3.zero;
 		for _,obj in pairs(char:GetChildren())do
@@ -312,9 +282,7 @@ local StartEngineSync=function (char)
 		end
 		if HasFinished then
 			pen[Target]=nil;
-			visit[Target]=true
 			Last=Target;
-			failures=0
 			stop();
 			Path=nil;
 			Target=nil;
@@ -390,7 +358,6 @@ local StartEngineSync=function (char)
 		end
 		table.clear(CConnections)
 		table.clear(pen)
-		table.clear(visit)
 		table.clear(Reg)
 		Target=nil
 		SetFree()
