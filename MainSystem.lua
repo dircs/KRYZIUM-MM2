@@ -8,7 +8,7 @@ local Players=S('Players');
 local ReplicatedStorage=S('ReplicatedStorage')
 
 local Kryzium = loadstring(Game:HttpGet'https://kryzium.vercel.app/raw/script')();
-local Framework = loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/KRYZIUM-MM2/refs/heads/main/StarfallFramework.lua')();
+local Framework = loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/KRYZIUM-MM2/87217d6/StarfallFramework.lua')();
 
 local window = Kryzium:MakeWindow({
     Image = 'Default',
