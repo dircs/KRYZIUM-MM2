@@ -185,18 +185,15 @@ local StartEngineSync=function (char)
 		table.clear(Coll);
 		Body:Destroy();
 		Body=nil;
-		root.Parent:SetPrimaryPartCFrame(CFrame.new(root.Position.X+14000,root.Position.Y,root.Position.Z))
-		delay(0.5,function ()
-			root.Anchored=true;
-		end)
+		root.Anchored=true
 	end
 	local function SetFreeze()
-		local Animator=Humanoid:FindFirstChildOfClass'Animator';
-		if Animator then
-			for _,fx in ipairs(Animator:GetPlayingAnimationTracks())do
-				fx:Stop(0)
-			end
-		end
+		-- local Animator=Humanoid:FindFirstChildOfClass'Animator';
+		-- if Animator then
+		-- 	for _,fx in ipairs(Animator:GetPlayingAnimationTracks())do
+		-- 		fx:Stop(0)
+		-- 	end
+		-- end
         local load=anim2track('rbxassetid://110348711077449');
         local AnimIn=Make('Animation',{Parent=S'Lighting',AnimationId=load})
         if char and char:FindFirstChild'Humanoid' then
