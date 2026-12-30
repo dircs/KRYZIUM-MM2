@@ -194,13 +194,6 @@ local StartEngineSync=function (char)
 		-- 		fx:Stop(0)
 		-- 	end
 		-- end
-        local load=anim2track('rbxassetid://110348711077449');
-        local AnimIn=Make('Animation',{Parent=S'Lighting',AnimationId=load})
-        if char and char:FindFirstChild'Humanoid' then
-            local Hide=char:FindFirstChild'Humanoid':LoadAnimation(AnimIn)
-            Hide.Priority=Enum.AnimationPriority.Action;
-            Hide:Play();
-        end
 	end
 	local function Add(BasePart,CoinContainer)
 		pen[BasePart]=CoinContainer
@@ -228,9 +221,15 @@ local StartEngineSync=function (char)
 			SetFree()return;
 		end
 		SetHold();
-		SetFreeze();
 		if IsFirstTime==true then
 			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
+			local load=anim2track('rbxassetid://110348711077449');
+			local AnimIn=Make('Animation',{Parent=S'Lighting',AnimationId=load})
+			if char and char:FindFirstChild'Humanoid' then
+				local Hide=char:FindFirstChild'Humanoid':LoadAnimation(AnimIn)
+				Hide.Priority=Enum.AnimationPriority.Action;
+				Hide:Play();
+			end
             IsFirstTime=false;
             return
 		end
