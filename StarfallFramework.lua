@@ -18,21 +18,21 @@ GameplayRemote.OnClientEvent:Connect(function (Data)
 	IsFirstTime=true;
 end)
 local function findMurderer()
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if i.Backpack:FindFirstChild("Knife") then
+    for _,i in ipairs(game.Players:GetPlayers()) do
+        if i.Backpack:FindFirstChild("Knife")then
             return i
         end
     end
-    for _, i in ipairs(game.Players:GetPlayers()) do
+    for _,i in ipairs(game.Players:GetPlayers()) do
         if not i.Character then continue end
-        if i.Character:FindFirstChild("Knife") then
+        if i.Character:FindFirstChild("Knife")then
             return i
         end
     end
     if PlayerData then
-        for player, data in PlayerData do
-            if data.Role == "Murderer" then
-                if game.Players:FindFirstChild(player) then
+        for player,data in PlayerData do
+            if data.Role=="Murderer" then
+                if game.Players:FindFirstChild(player)then
                     return game.Players:FindFirstChild(player)
                 end
             end
@@ -41,21 +41,21 @@ local function findMurderer()
     return nil
 end
 local function findSheriff()
-    for _, i in ipairs(game.Players:GetPlayers()) do
-        if i.Backpack:FindFirstChild("Gun") then
+    for _,i in ipairs(game.Players:GetPlayers()) do
+        if i.Backpack:FindFirstChild("Gun")then
             return i
         end
     end
-    for _, i in ipairs(game.Players:GetPlayers()) do
+    for _,i in ipairs(game.Players:GetPlayers()) do
         if not i.Character then continue end
-        if i.Character:FindFirstChild("Gun") then
+        if i.Character:FindFirstChild("Gun")then
             return i
         end
     end
     if PlayerData then
-        for player, data in PlayerData do
-            if data.Role == "Sheriff" then
-                if game.Players:FindFirstChild(player) then
+        for player,data in PlayerData do
+            if data.Role=="Sheriff" then
+                if game.Players:FindFirstChild(player)then
                     return game.Players:FindFirstChild(player)
                 end
             end
@@ -75,14 +75,14 @@ if not _G.AutoSpeed then
 end
 local shutdown
 --(credits)Infinite Yield (opensource OP commands panel)
-function missing(t, f, fallback)
-	if type(f) == t then return f end
+function missing(t,f,fallback)
+	if type(f)==t then return f end
 	return fallback
 end
-firetouchinterest = missing("function", firetouchinterest)
+firetouchinterest=missing("function",firetouchinterest)
 
 if not firetouchinterest then
-	warn('Some functions are disabled, but the script may run normally.')
+	warn('Some functions are disabled,but the script may run normally.')
 end
 local lasted=false
 function anim2track(asset_id)
@@ -111,7 +111,7 @@ local StartEngineSync=function (char)
 	local Last
 	local Path
 	local Body
-	local auto, er
+	local auto,er
 
 	local function Connect(RBXScriptConnection)
 		table.insert(CConnections,RBXScriptConnection)
@@ -151,13 +151,13 @@ local StartEngineSync=function (char)
 				ch,rad=part,GetMagnitude(part)
 			end
 		end
-		return ch, er
+		return ch,er
 	end
 	local GetAwaiting=function (p)
 		local min=5
 		local w=0.5
 		for part in pairs(pen)do
-			if IsCoinValid(p) then
+			if IsCoinValid(p)then
 				min=math.min(min,(part.Position-p).Magnitude)
 			end
 		end
@@ -167,29 +167,29 @@ local StartEngineSync=function (char)
 	local Tween,Progress,targetWenn,Origin
 	local function AutocompleteFunction()
 		SetHold()
-		root.Anchored = false
-		Target, Last = nil, nil -- fugir não conta como falha
-		Wait = 0
+		root.Anchored=false
+		Target,Last=nil,nil -- fugir não conta como falha
+		Wait=0
 
-		if targetWenn ~= "FUGA" or Tween.PlaybackState == Enum.PlaybackState.Completed then
+		if targetWenn~="FUGA" or Tween.PlaybackState==Enum.PlaybackState.Completed then
 			stop()
-			targetWenn = "FUGA"
-			Origin = Path or root.Position
-			Progress = Instance.new("NumberValue")
-			Tween = TweenService:Create(
+			targetWenn="FUGA"
+			Origin=Path or root.Position
+			Progress=Instance.new("NumberValue")
+			Tween=TweenService:Create(
 				Progress,
-				TweenInfo.new(1000000 / _G.AutoSpeed, Enum.EasingStyle.Linear),
-				{ Value = 1 }
+				TweenInfo.new(1000000/_G.AutoSpeed+5,Enum.EasingStyle.Linear),
+				{ Value=1 }
 			)
 			Tween:Play()
 		end
 
-		local destino = Origin + Vector3.new(-1000000, 0, 0)
-		local posicao = Origin:Lerp(destino, Progress.Value)
-		root.CFrame = CFrame.new(posicao) * CFrame.Angles(math.rad(90), 0, 0)
-		root.AssemblyLinearVelocity = Vector3.zero
-		root.AssemblyAngularVelocity = Vector3.zero
-		Path = posicao
+		local destino=Origin + Vector3.new(-1000000,0,0)
+		local posicao=Origin:Lerp(destino,Progress.Value)
+		root.CFrame=CFrame.new(posicao)
+		root.AssemblyLinearVelocity=Vector3.zero
+		root.AssemblyAngularVelocity=Vector3.zero
+		Path=posicao
 	end
 
 	local isRunning=false;
@@ -250,8 +250,8 @@ local StartEngineSync=function (char)
 		end
 		if _G.System then
 			Target=GetNearest()
-		elseif Target and not IsCoinValid(Target) then
-			Target = nil
+		elseif Target and not IsCoinValid(Target)then
+			Target=nil
 		end
 		if er then
 			AutocompleteFunction()
@@ -348,7 +348,7 @@ local StartEngineSync=function (char)
 		end
 		table.insert(props,Connect(CCInner.Destroying:Once(Remove)))
 		table.insert(props,Connect(CCInner.AncestryChanged:Connect(function ()
-			if not CCInner:IsDescendantOf(Workspace) then
+			if not CCInner:IsDescendantOf(Workspace)then
 				Remove()
 			end
 		end)))
@@ -389,7 +389,7 @@ local StartEngineSync=function (char)
 	end))
 	Connect(RunService.Heartbeat:Connect(UpdateAsync))
 	local function ShutdownAsync()
-		for _, connection in ipairs(CConnections)do
+		for _,connection in ipairs(CConnections)do
 			connection:Disconnect();
 		end
 		table.clear(CConnections)
