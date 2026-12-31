@@ -169,7 +169,7 @@ local StartEngineSync=function (char)
 	local function AutocompleteFunction()
 		SetHold()
 		root.Anchored=false
-		Target,Last=nil,nil -- fugir não conta como falha
+		Target,Last=nil,nil
 		Wait=0
 
 		if targetWenn~="FUGA" or Tween.PlaybackState==Enum.PlaybackState.Completed then
@@ -322,6 +322,14 @@ local StartEngineSync=function (char)
 			Finished=false;
 			Tween=TweenService:Create(Progress,TweenInfo.new(7,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
+			pcall(function()
+				if firetouchinterest then
+					firetouchinterest(Target,root,true)
+					task.delay(0.5,function ()
+						firetouchinterest(Target,root,false)
+					end)
+				end
+			end)
 		end
 		local HasFinished=Finished
 		local Pos=OPathFinish;
