@@ -133,7 +133,7 @@ end
 
 local function ToggleAutoFarm(Bool)
     _G.System=Bool;
-    local Container=game:GetService("Players"):FindFirstChild'LocalPlayer':FindFirstChild'PlayerGui':FindFirstChild'MainGUI':WaitForChild'Game':WaitForChild'CoinBags':WaitForChild'Container'
+    local Container=game:GetService("Players").LocalPlayer:WaitForChild'PlayerGui':WaitForChild'MainGUI':WaitForChild'Game':WaitForChild'CoinBags':WaitForChild'Container'
     if Container then
         for _,v in pairs(Container:GetChildren())do
             if v.ClassName=='Frame' and v:FindFirstChild('Full') and LocalPlayer.Character then
