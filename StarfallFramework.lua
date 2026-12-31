@@ -71,7 +71,7 @@ if _G.System==nil then
 	_G.System=true;
 end
 if not _G.AutoSpeed then
-	_G.AutoSpeed=25
+	_G.AutoSpeed=30
 end
 local shutdown
 --(credits)Infinite Yield (opensource OP commands panel)
