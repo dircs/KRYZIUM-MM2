@@ -71,7 +71,7 @@ if _G.System==nil then
 	_G.System=true;
 end
 if not _G.AutoSpeed then
-	_G.AutoSpeed=20
+	_G.AutoSpeed=25
 end
 local shutdown
 --(credits)Infinite Yield (opensource OP commands panel)
@@ -107,6 +107,7 @@ local StartEngineSync=function (char)
 	local Coll={}
 	local visit={}
 	local Wait=0
+	local prior
 	local Target
 	local Last
 	local Path
@@ -185,11 +186,11 @@ local StartEngineSync=function (char)
 		end
 
 		local destino=Origin + Vector3.new(-1000000,0,0)
-		local posicao=Origin:Lerp(destino,Progress.Value)
-		root.CFrame=CFrame.new(posicao)
+		local pos=Origin:Lerp(destino,Progress.Value)
+		root.CFrame=CFrame.new(pos)
 		root.AssemblyLinearVelocity=Vector3.zero
 		root.AssemblyAngularVelocity=Vector3.zero
-		Path=posicao
+		Path=pos
 	end
 
 	local isRunning=false;
@@ -229,7 +230,18 @@ local StartEngineSync=function (char)
 		-- end
 	end
 	local function Add(BasePart,CoinContainer)
+		if BasePart.Anchored then
+			BasePart.CanCollide=false
+		end
 		pen[BasePart]=CoinContainer
+		if er and IsCoinValid(BasePart) then
+			local pos=root.Position
+			local best=prior or auto
+			if not (best and IsCoinValid(best))
+				or (BasePart.Position-pos).Magnitude<(best.Position-pos).Magnitude then
+				prior=BasePart
+			end
+		end
 	end
 	local function Wipe(BasePart)
 		pen[BasePart]=nil;
@@ -253,10 +265,21 @@ local StartEngineSync=function (char)
 		elseif Target and not IsCoinValid(Target)then
 			Target=nil
 		end
-		if er then
-			AutocompleteFunction()
-			return
+		if prior and not IsCoinValid(prior) then
+			prior=nil
 		end
+		if prior and _G.System then
+			Target=prior
+		elseif auto and auto~=Target and IsCoinValid(auto) then
+			local pos2=root.Position
+			if not Target or (auto.Position-pos2).Magnitude<(Target.Position-pos2).Magnitude-1 then
+				Target=auto
+			end
+		end
+		-- if er then
+		-- 	AutocompleteFunction()
+		-- 	return
+		-- end
 		if not Target then
 			SetFree()return;
 		end
@@ -280,8 +303,8 @@ local StartEngineSync=function (char)
 			Origin=Path or root.Position;
 			local Dist=(Target.Position-Origin).Magnitude;
 			local Frac=0;
-			if Dist>10 then
-				Frac=1-10/Dist
+			if Dist>15 then
+				Frac=1-15/Dist
 			end
 			isRunning=false;
 			Progress=Make('NumberValue',{Parent=S('Lighting')})
@@ -297,7 +320,7 @@ local StartEngineSync=function (char)
 		if Finished and not isRunning then
 			isRunning=true;
 			Finished=false;
-			Tween=TweenService:Create(Progress,TweenInfo.new(3,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
+			Tween=TweenService:Create(Progress,TweenInfo.new(5,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
 			Tween:Play();
 		end
 		local HasFinished=Finished
