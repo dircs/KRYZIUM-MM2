@@ -227,7 +227,7 @@ Grind:MakeToggle({
 })
 Main:MakeSlider({
     Title = 'Change Auto Speed',
-    Value = 23,
+    Value = 20,
     MinValue = 0,
     MaxValue = 50,
     Callback = function(Value)
