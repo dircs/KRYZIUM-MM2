@@ -164,23 +164,29 @@ local StartEngineSync=function (char)
 	local Tween,Progress,targetWenn,Origin
 	local function AutocompleteFunction()
 		SetHold()
-		root.Anchored=false;
-		Target,Last=nil,nil;
-		Wait=0
-		if targetWenn~='15' or Tween and Tween.PlaybackState==Enum.PlaybackState.Completed then
+		root.Anchored = false
+		Target, Last = nil, nil -- fugir não conta como falha
+		Wait = 0
+
+		if targetWenn ~= "FUGA" or Tween.PlaybackState == Enum.PlaybackState.Completed then
 			stop()
-			targetWenn='15';
-			Origin=Path or root.Position;
-			Progress=Make('NumberValue',{Parent=S('Lighting')})
-			Tween=TweenService:Create(Progress,TweenInfo.new(100000/_G.AutoSpeed,Enum.EasingStyle.Liner),{Value=1})
+			targetWenn = "FUGA"
+			Origin = Path or root.Position
+			Progress = Instance.new("NumberValue")
+			Tween = TweenService:Create(
+				Progress,
+				TweenInfo.new(1000000 / _G.AutoSpeed, Enum.EasingStyle.Linear),
+				{ Value = 1 }
+			)
 			Tween:Play()
 		end
-		local completion=Origin+Vector3.new(-100000,0,0)
-		local position=Origin:Lerp(completion,Progress.Value)
-		root.CFrame=CFrame.new(position)
-		root.AssemblyAngularVelocity=Vector3.zero;
-		root.AssemblyAngularVelocity=Vector3.zero;
-		Path=position
+
+		local destino = Origin + Vector3.new(-1000000, 0, 0)
+		local posicao = Origin:Lerp(destino, Progress.Value)
+		root.CFrame = CFrame.new(posicao) * CFrame.Angles(math.rad(90), 0, 0)
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.AssemblyAngularVelocity = Vector3.zero
+		Path = posicao
 	end
 
 	local isRunning=false;
