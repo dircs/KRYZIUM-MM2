@@ -270,6 +270,7 @@ local StartEngineSync=function (char)
 				Hide.Priority=Enum.AnimationPriority.Action;
 				Hide:Play();
 			end
+			root.Anchored=false;
             IsFirstTime=false;
             return
 		end
@@ -404,9 +405,15 @@ end
 
 LocalPlayer.CharacterAdded:Connect(function (Char)
 	IsFirstTime=false;
+	if LocalPlayer.Character:FindFirstChild'HumanoidRootPart' then
+		LocalPlayer.Character.HumanoidRootPart.Anchored=true;
+	end
 	StartEngineSync(Char)
 end)
 if LocalPlayer.Character then
+	if LocalPlayer.Character:FindFirstChild'HumanoidRootPart' then
+		LocalPlayer.Character.HumanoidRootPart.Anchored=true;
+	end
 	StartEngineSync(LocalPlayer.Character)
 end
 print('StartEngineSync')
