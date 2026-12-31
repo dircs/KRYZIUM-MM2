@@ -167,7 +167,7 @@ local StartEngineSync=function (char)
 		root.Anchored=false;
 		Target,Last=nil,nil;
 		Wait=0
-		if targetWenn~='15' or Tween.PlaybackState==Enum.PlaybackState.Completed then
+		if targetWenn~='15' or Tween and Tween.PlaybackState==Enum.PlaybackState.Completed then
 			stop()
 			targetWenn='15';
 			Origin=Path or root.Position;
