@@ -138,13 +138,17 @@ local StartEngineSync=function (char)
 	end
 	local GetNearest=function ()
 		local ch
+		local er
 		local rad=math.huge
 		for part in pairs(pen)do
+			if findMurderer() and findMurderer().Character and GetMagnitude(findMurderer().Character.PrimaryPart)<=15 then
+				er=findMurderer().Character
+			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
 			end
 		end
-		return ch
+		return ch, er
 	end
 	local GetAwaiting=function (p)
 		local min=5
@@ -157,17 +161,37 @@ local StartEngineSync=function (char)
 		local pox=1-min/5
 		return w+(2-w)*pox
 	end
-
 	local Tween,Progress,targetWenn,Origin
+	local function AutocompleteFunction()
+		SetHold()
+		root.Anchored=false;
+		Target,Last=nil,nil;
+		Wait=0
+		if targetWenn~='15' or Tween.PlaybackState==Enum.PlaybackState.Completed then
+			stop()
+			targetWenn='15';
+			Origin=Path or root.Position;
+			Progress=Make('NumberValue',{Parent=S('Lighting')})
+			Tween=TweenService:Create(Progress,TweenInfo.new(100000/_G.AutoSpeed,Enum.EasingStyle.Liner),{Value=1})
+			Tween:Play()
+		end
+		local completion=Origin+Vector3.new(-100000,0,0)
+		local position=Origin:Lerp(completion,Progress.Value)
+		root.CFrame=CFrame.new(position)
+		root.AssemblyAngularVelocity=Vector3.zero;
+		root.AssemblyAngularVelocity=Vector3.zero;
+		Path=position
+	end
+
 	local isRunning=false;
-	local function stop()
+	function stop()
 		if Tween then
 			Tween:Cancel()
 			Progress:Destroy()
 		end
 		Tween,Progress,targetWenn=nil,nil,nil
 	end
-	local function SetHold()
+	function SetHold()
 		if Body then return end
 		Body=Make('BodyVelocity',{
 			MaxForce=Vector3.new(math.huge,math.huge,math.huge);
@@ -175,7 +199,7 @@ local StartEngineSync=function (char)
 			Parent=root;
 		})
 	end
-	local function SetFree()
+	function SetFree()
 		if not Body then return end
 		stop()
 		Path=nil;
@@ -208,14 +232,22 @@ local StartEngineSync=function (char)
 		return g:FindFirstChild'CoinVisual' or g
 	end
 	local UpdateAsync=(function ()
+		local auto, er
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
 			return
 		end
 		Wait=0;
 		if _G.System then
-			Target = GetNearest()
+			auto,er=GetNearest()
+		end
+		if _G.System then
+			Target=GetNearest()
 		elseif Target and not IsCoinValid(Target) then
 			Target = nil
+		end
+		if er then
+			AutocompleteFunction()
+			return
 		end
 		if not Target then
 			SetFree()return;
