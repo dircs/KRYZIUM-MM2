@@ -225,9 +225,9 @@ Grind:MakeToggle({
         ToggleAutoFarm(Value)
     end
 })
-Main:MakeSlider({
+Grind:MakeSlider({
     Title = 'Change Auto Speed',
-    Value = 20,
+    Value = 30,
     MinValue = 0,
     MaxValue = 50,
     Callback = function(Value)
