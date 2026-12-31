@@ -105,11 +105,13 @@ local StartEngineSync=function (char)
 	local Reg={}
 	local pen={}
 	local Coll={}
+	local visit={}
 	local Wait=0
 	local Target
 	local Last
 	local Path
 	local Body
+	local auto, er
 
 	local function Connect(RBXScriptConnection)
 		table.insert(CConnections,RBXScriptConnection)
@@ -140,9 +142,10 @@ local StartEngineSync=function (char)
 		local ch
 		local er
 		local rad=math.huge
+		local murderer=findMurderer()
 		for part in pairs(pen)do
-			if findMurderer() and findMurderer().Character and GetMagnitude(findMurderer().Character.PrimaryPart)<=15 then
-				er=findMurderer().Character
+			if murderer and murderer.Character and murderer.Character:FindFirstChild'Head' and GetMagnitude(murderer.Character.Head)<=15 then
+				er=murderer.Character.Head
 			end
 			if IsCoinValid(part)and GetMagnitude(part)<rad then
 				ch,rad=part,GetMagnitude(part)
@@ -238,7 +241,6 @@ local StartEngineSync=function (char)
 		return g:FindFirstChild'CoinVisual' or g
 	end
 	local UpdateAsync=(function ()
-		local auto, er
 		if os.clock()<Wait and Last and Last:IsDescendantOf(Workspace) and Last.Transparency==0 then
 			return
 		end
