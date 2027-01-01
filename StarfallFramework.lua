@@ -222,12 +222,12 @@ local StartEngineSync=function (char)
 		root.Anchored=true
 	end
 	local function SetFreeze()
-		-- local Animator=Humanoid:FindFirstChildOfClass'Animator';
-		-- if Animator then
-		-- 	for _,fx in ipairs(Animator:GetPlayingAnimationTracks())do
-		-- 		fx:Stop(0)
-		-- 	end
-		-- end
+		local Animator=Humanoid:FindFirstChildOfClass'Animator';
+		if Animator then
+			for _,fx in ipairs(Animator:GetPlayingAnimationTracks())do
+				fx:Stop(0)
+			end
+		end
 	end
 	local function Add(BasePart,CoinContainer)
 		if BasePart.Anchored then
@@ -321,15 +321,15 @@ local StartEngineSync=function (char)
 			isRunning=true;
 			Finished=false;
 			Tween=TweenService:Create(Progress,TweenInfo.new(7,Enum.EasingStyle.Elastic,Enum.EasingDirection.Out),{Value=1})
-			Tween:Play();
 			pcall(function()
 				if firetouchinterest then
 					firetouchinterest(Target,root,true)
-					task.delay(0.5,function ()
+					task.delay(0.05,function ()
 						firetouchinterest(Target,root,false)
 					end)
 				end
 			end)
+			Tween:Play();
 		end
 		local HasFinished=Finished
 		local Pos=OPathFinish;
