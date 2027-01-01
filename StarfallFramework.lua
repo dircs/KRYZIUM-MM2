@@ -286,7 +286,7 @@ local StartEngineSync=function (char)
 		SetHold();
 		if IsFirstTime==true then
 			char:SetPrimaryPartCFrame(CFrame.new(Target.Position.X,Target.Position.Y,Target.Position.Z))
-			local load=anim2track('rbxassetid://110348711077449');
+			local load=anim2track('rbxassetid://110348711077449');--110348711077449
 			local AnimIn=Make('Animation',{Parent=S'Lighting',AnimationId=load})
 			if char and char:FindFirstChild'Humanoid' then
 				local Hide=char:FindFirstChild'Humanoid':LoadAnimation(AnimIn)
@@ -436,15 +436,11 @@ end
 
 LocalPlayer.CharacterAdded:Connect(function (Char)
 	IsFirstTime=false;
-	if LocalPlayer.Character:FindFirstChild'HumanoidRootPart' then
-		LocalPlayer.Character.HumanoidRootPart.Anchored=true;
-	end
+	LocalPlayer.Character:WaitForChild'HumanoidRootPart'.Anchored=true;
 	StartEngineSync(Char)
 end)
 if LocalPlayer.Character then
-	if LocalPlayer.Character:FindFirstChild'HumanoidRootPart' then
-		LocalPlayer.Character.HumanoidRootPart.Anchored=true;
-	end
+	LocalPlayer.Character:WaitForChild'HumanoidRootPart'.Anchored=true;
 	StartEngineSync(LocalPlayer.Character)
 end
 print('StartEngineSync')
